@@ -1,0 +1,89 @@
+* { box-sizing:border-box }
+body {
+  margin:0;
+  min-height:100vh;
+  font:16px/1.5 "Segoe UI",Arial,sans-serif;
+  color:#eef6ff;
+  background:radial-gradient(ellipse at 70% -15%,#103979,transparent 60%),#03102c;
+  color-scheme:dark;
+}
+main { width:min(93%,1280px); margin:auto; padding-bottom:32px }
+nav, header, .nodes, #readings div { display:flex; align-items:center; justify-content:space-between }
+nav { padding:24px 0; border-bottom:1px solid #89caff38 }
+a { display:flex; align-items:center; gap:10px; color:#d5edff; text-decoration:none }
+a span { font:24px Arial; color:#51dbff }
+a:hover { color:#51dbff }
+header { margin:clamp(24px,4vh,58px) 0 26px; align-items:end; gap:10px; flex-wrap:wrap }
+h1, p, dl, dd { margin:0 }
+h1 { margin-top:6px; font-size:clamp(32px,3vw,52px); line-height:1.15; letter-spacing:-.035em }
+.kicker { text-transform:uppercase; font-weight:700; letter-spacing:.21em; font-size:12px; color:#5fe1ff }
+p, dt, footer { color:#b8cee9 }
+header b { margin:0 8px; color:#59d4ff }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(365px,32%); gap:20px }
+section, details { background:#081b3cee; border:1px solid #72bcff43; border-radius:16px }
+.drawing { min-width:0; display:flex; flex-direction:column; overflow:hidden }
+.scroll { overflow-x:auto; scrollbar-width:thin; scrollbar-color:#4f82b8 #0a2244 }
+.drawing .scroll {
+  display:grid;
+  grid-template-columns:100%;
+  align-items:center;
+  flex:1;
+  background-image:radial-gradient(#4e9ada3b 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.diagram {
+  display:block; margin:16px auto;
+  width:97%; font-family:Arial,sans-serif;
+  text-anchor:middle; stroke-linejoin:round; stroke-linecap:round;
+}
+.diagram .selected { stroke:#ffda83; stroke-width:7; filter:drop-shadow(0 0 9px #ffbe4a99) }
+#zoom { display:none }
+.nodes { border-top:1px solid #72bcff43; padding:18px 0; background:#0e2751 }
+.nodes div { flex:1; text-align:center; border-right:1px solid #72bcff43 }
+.nodes div:last-child { border:none }
+dt { font-size:14px }
+dd { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums }
+.controls { padding:clamp(18px,1.9vw,34px) }
+fieldset { border:0; margin:0 0 18px; padding:0; min-width:0 }
+legend, label[for] { display:block; padding:0; font-weight:600; margin-bottom:9px }
+.choices { display:flex; border-radius:9px; border:1px solid #325482; overflow:hidden }
+.choices label { position:relative; flex:auto; padding:11px 4px; font-size:14px; font-weight:600; text-align:center; color:#ccdef6 }
+.choices label:hover { background:#143763 }
+.choices input { position:absolute; margin:0; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.choices label:has(:checked) { color:#061333; background:#62deff }
+.choices label:has(:focus-visible) { outline:2px solid white; outline-offset:-3px }
+select { width:100%; font:inherit; border-radius:9px; padding:11px; color:inherit; background:#0d2851; border:1px solid #325482; cursor:pointer }
+#readings { margin:22px 0 14px; border-top:1px solid #72bcff43; padding-top:16px }
+#readings div { gap:6px; flex-wrap:wrap; padding:4px 0 }
+#readings dd { color:#70eaff; font-size:24px }
+#explanation, details p { font-size:15px; line-height:1.6 }
+details { margin-top:20px; padding:0 24px }
+summary { cursor:pointer; font-weight:600; padding:18px 0 }
+summary::marker { color:#5fe1ff }
+footer { text-align:center; margin-top:22px; font-size:14px }
+table { border-collapse:collapse; width:100%; min-width:515px; margin:16px 0; font-variant-numeric:tabular-nums }
+th,td { padding:10px; text-align:left; border-top:1px solid #8bcaff2a }
+thead th { color:#8de5ff }
+tr.selected { color:#ffda83; background:#ffbf3210 }
+.matrix th, .matrix td { text-align:center }
+.matrix :is(th,td):nth-last-child(-n+2) { border-left:1px solid #8bcaff45; color:#73ecff; background:#11346355 }
+.matrix :is(th,td):last-child { color:#86ffd3 }
+:focus-visible { outline:2px solid #79f1ff; outline-offset:-2px }
+@media (max-width:1100px) {
+  .workspace { grid-template-columns:100% }
+  main { width:min(92%,850px) }
+}
+@media (max-width:760px) {
+  #zoom { display:block; align-self:center; padding:10px 20px; margin-bottom:8px; border:none; color:#8de5ff; background:transparent; font:600 14px "Segoe UI",sans-serif; cursor:pointer }
+  .enlarged .diagram { width:820px }
+}
+@media (max-width:600px) {
+  nav { padding:16px 0 }
+  header { margin:20px 0 }
+  .nodes dt { font-size:12px }
+  .nodes dd { font-size:18px }
+  .nodes div:first-child { flex:1.45 }
+  .controls, details { padding-inline:13px }
+  .choices label { font-size:13px }
+  #readings dd { font-size:20px }
+}

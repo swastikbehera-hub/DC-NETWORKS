@@ -1,0 +1,281 @@
+/* Shared type, wave, diagram labels and navigation come from guide.css. */
+[hidden] { display: none !important; }
+main { text-align: center; row-gap: clamp(20px, 3.5vh, 44px); }
+h1 { text-wrap: balance; }
+button {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+button svg { width: 1.12em; }
+figure { width: min(100%, 54vh, 510px); margin: auto; }
+.drawing { padding: 1% 0 0; }
+.drawing::before { inset: -20% -8%; }
+figcaption { min-height: 0; font-size: .95rem; color: #bcb7af; }
+figcaption::before { display: none; }
+form { margin-top: clamp(24px, 4.8vh, 54px); }
+label { display: block; }
+label, h2 { font: 400 clamp(27px, 2.4vw, 40px)/1.12 var(--serif); text-wrap: balance; }
+#hint { margin-top: 8px; color: #c9c5be; font: 16px/1.4 "Segoe UI", Arial, sans-serif; }
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: clamp(15px, 2.4vh, 30px);
+}
+.counter button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #817e78;
+  font-size: 19px;
+}
+.counter button:disabled { opacity: .42; cursor: default; }
+.counter button:enabled:hover { background: #ffffff15; border-color: var(--paper); }
+input {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid #827f78;
+  color: var(--paper);
+  padding: 2px 0;
+  width: 3em;
+  text-align: center;
+  font: 400 clamp(36px, 5.6vh, 52px)/1.12 var(--serif);
+}
+input:focus { outline: none; border-bottom: 2px solid var(--paper); padding-bottom: 1px; }
+input::selection { background: var(--paper); color: #111; }
+input::placeholder { color: #948f87; }
+input.long { font-size: 25px; width: 6em; }
+#error { font: 15px/1.4 "Segoe UI", Arial, sans-serif; margin: 8px 0; min-height: 1.4em; }
+.totals { display: flex; justify-content: center; align-items: center; }
+.totals button {
+  font-size: clamp(15px, 1.2vw, 20px);
+  color: #d1ccc4;
+  padding: .5em 1.25em;
+  gap: .4em;
+}
+.totals button + button { border-left: 1px solid #ffffff40; }
+.totals span { color: var(--paper); font-weight: 600; }
+.totals svg { width: .92em; margin-left: .18em; }
+.totals button:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.library { width: min(100%, 948px); margin: 0 auto; }
+h2 { margin: 0 0 .6em; }
+#menu-title:focus { outline: none; }
+.entry:not([hidden]) + .totals {
+  position: absolute;
+  right: 0;
+  top: clamp(18px, 4.5vh, 64px);
+}
+.entry:not([hidden]) + .totals button { padding-inline: 0; font-size: .96rem; }
+@media (max-height: 880px) and (min-width: 901px) {
+  .entry:not([hidden]) + .totals { top: 2.5vh; }
+}
+@media (max-width: 900px) {
+  .entry:not([hidden]) + .totals { top: 18px; }
+  .entry:not([hidden]) + .totals button { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .entry:not([hidden]) + .totals button { max-width: 29vw; font-size: 12px; }
+}
+
+li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 36px 21% 1fr 3.4em 84px;
+  gap: 2%;
+  text-align: left;
+  min-height: clamp(58px, 8vh, 88px);
+  font: clamp(16px, 1.3vw, 21px)/1.35 "Segoe UI", Arial, sans-serif;
+  padding: 5px 1.5%;
+}
+li:first-child { border-top: 1px solid #ffffff20; }
+.number { width: 34px; font-size: 15px; }
+.symbols { width: 100%; max-width: 180px; justify-self: center; }
+.symbols text {
+  text-anchor: middle;
+  fill: #d7d1c7;
+  stroke: none;
+  font: italic 18px Georgia, serif;
+}
+.symbols .or { font: 14px "Segoe UI", sans-serif; }
+abbr, .alias { color: #beb9b1; }
+abbr { font: .83em "Century Gothic", Arial, sans-serif; letter-spacing: .06em; text-decoration: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .entry, .library, .totals { animation: appear .46s ease-out both; }
+  button svg { transition: transform .22s; }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+  main { row-gap: 16px; }
+  figure { width: min(48vh, 380px); }
+  form { margin-top: 20px; }
+  .counter { margin-top: 12px; }
+  li { min-height: 0; padding-block: 4px; }
+  .symbols { max-width: 156px; }
+}
+@media (max-width: 760px) {
+  main { padding: 28px 0 38px; }
+  .wave { margin-bottom: 28px; }
+  .drawing::before { inset-inline: -5%; }
+  .totals button { padding-inline: .7em; flex-wrap: wrap; }
+  li { grid-template-columns: 26px 29% 1fr 66px; column-gap: 3%; row-gap: 3px; padding: 12px 0; }
+  .number { width: 26px; font-size: 13px; }
+  .number, .symbols { grid-row: 1 / 3; }
+  li span:has(+ .pick) { grid-row: 1 / 3; }
+  abbr { grid-column: 3; }
+  .symbols { stroke-width: 2.6; }
+  .symbols text { font-size: 21px; }
+  .symbols .or { font-size: 18px; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: clamp(36px, 10.5vw, 51px); }
+  label { font-size: 26px; }
+  #hint { font-size: 15px; text-wrap: balance; }
+  li { font-size: 15px; }
+  .counter { gap: .65rem; }
+  .back { gap: .35em; font-size: 13px; }
+}
+
+/* Keep the row and its dividers still as the pointer crosses the list. */
+@media (hover: hover) and (pointer: fine) {
+  .library li:hover { background-color: #faf4e90c; }
+  .library li:hover .number { border-color: var(--paper); }
+  .library li:hover abbr { color: var(--paper); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .library li { transition: background-color .2s ease; }
+  .library li > :not(.pick) {
+    transition: transform .25s cubic-bezier(.2, .75, .3, 1), border-color .2s, color .2s;
+  }
+  .library li > span:not(.number) { transform-origin: left center; }
+  .library li > abbr { transform-origin: right center; }
+  .library li:hover > :not(.pick) { transform: scale(1.04); }
+  .library li:hover .symbols { transform: scale(1.12); }
+}
+
+/* Reserve space for the action so moving between rows never shifts the symbols. */
+.library h2 { margin-bottom: .25em; }
+.progress, #part-progress {
+  font: 15px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #c9c5be;
+}
+.progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25em 1.25em;
+  margin: 0 0 12px;
+}
+#review, #change-type, .edit-part {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #827f78;
+}
+#review:hover, #change-type:hover, .edit-part:hover { text-decoration-color: currentColor; }
+.pick {
+  grid-column: -2;
+  grid-row: 1;
+  font: 600 14px/1 "Segoe UI", Arial, sans-serif;
+  border-radius: 30px;
+  background: var(--paper);
+  color: #10100f;
+  min-height: 36px;
+  padding: 0 12px;
+}
+.pick:hover { background: white; }
+.library abbr { grid-column: 4; grid-row: 1; justify-self: end; }
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .library li:not(:hover) .pick:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(6px) scale(.94);
+  }
+  .library li:has(.pick:focus-visible) { background: #faf4e90c; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pick { transition: opacity .16s ease, transform .22s cubic-bezier(.2,.75,.3,1); }
+  #editor[open] { animation: appear .22s ease-out; }
+}
+@media (max-width: 760px) {
+  .library abbr { grid-column: 3; grid-row: 2; justify-self: start; }
+  .pick { grid-row: 1 / 3; min-height: 40px; }
+}
+@media (max-width: 520px) {
+  .library li {
+    grid-template-columns: 25px minmax(0, 1fr) auto;
+    gap: 3px 12px;
+  }
+  .library .number, .library .pick { grid-row: 1 / 4; }
+  .library .symbols { grid-column: 2; grid-row: 1; width: min(100%, 144px); justify-self: start; }
+  .library li > span:not(.number) { grid-column: 2; grid-row: 2; }
+  .library abbr { grid-column: 2; grid-row: 3; }
+  .pick { min-width: 68px; min-height: 44px; }
+}
+
+/* Component details */
+body:has(dialog[open]) { overflow: hidden; }
+#editor {
+  width: min(92vw, 540px);
+  max-height: 92dvh;
+  padding: 0;
+  color: var(--paper);
+  background: #141413;
+  border: 1px solid #494742;
+  border-radius: 22px;
+  text-align: center;
+}
+#editor::backdrop { background: #000b; backdrop-filter: blur(5px); }
+#part-form { padding: 30px clamp(20px, 5vw, 40px); margin: 0; }
+#cancel { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; }
+#part-symbol svg { margin: 14px auto 8px; }
+#part-title { font-size: clamp(26px, 4vw, 32px); margin-bottom: 1em; }
+#fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; text-align: left; }
+#fields label { font: 500 16px/1.3 "Segoe UI", Arial, sans-serif; }
+#fields label:last-child, #fields label:has([name="controlBranch"]) { grid-column: 1 / -1; }
+#editor .proceed { animation: none; }
+#fields small { display: block; font-weight: 400; color: #b6b1a9; margin-top: 2px; }
+#fields input {
+  width: 100%;
+  font: 18px/1.4 "Segoe UI", Arial, sans-serif;
+  padding: 10px 12px;
+  border: 1px solid #56544f;
+  background: #0c0c0c;
+  border-radius: 8px;
+  margin-top: 7px;
+  text-align: left;
+}
+#fields input:focus { border-color: var(--paper); }
+#fields input[aria-invalid] { outline: 1px solid var(--paper); }
+#part-error { min-height: 1.4em; margin: 14px 0; font: 15px/1.4 "Segoe UI", Arial, sans-serif; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.actions .proceed { padding: .85em 1.45em; font-size: 16px; }
+.actions, .edit-part { font: 15px/1.4 "Segoe UI", Arial, sans-serif; }
+.saved-part {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 2%;
+  border-top: 1px solid #ffffff20;
+  font: 18px/1.4 "Segoe UI", Arial, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.saved-part small { display: block; color: #c9c5be; margin-top: 4px; }
+.edit-part { min-height: 40px; }
+@media (max-width: 480px) {
+  #part-form { padding: 24px 16px; }
+  #fields { gap: 14px 10px; }
+  #fields label { font-size: 15px; }
+  .actions { justify-content: center; font-size: 14px; }
+  .actions .proceed { font-size: 15px; padding-inline: 1.1em; }
+  .saved-part { font-size: 16px; gap: 7px; }
+}

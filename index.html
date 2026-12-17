@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>Network Theorem</title>
+  <link rel="stylesheet" href="welcome.css">
+  <style>
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+    .start-screen + .cover { display: none; }
+    .start-screen button {
+      border: 0;
+      border-radius: 99em;
+      padding: .7em 2.5em;
+      background: #f7f0e3;
+      color: #10100f;
+      font: 600 clamp(17px, 1.5vw, 22px)/1.2 "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+    }
+    .start-screen button:hover { background: white; }
+    .start-screen button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+  </style>
+</head>
+<body>
+  <div class="start-screen">
+    <button type="button">Start</button>
+  </div>
+  <main class="cover">
+    <div class="laboratory" role="img" aria-label="Nikola Tesla reading beneath a large coil in his laboratory"></div>
+    <section class="introduction" aria-labelledby="title">
+      <p class="group-name">Group 5</p>
+      <p class="eyebrow">Presenting to you</p>
+      <h1 id="title" tabindex="-1">Network Theorem</h1>
+      <p class="description">
+        <span>Explore electrical circuit analysis with a C-powered solver supporting</span>
+        <span>linear DC circuits, independent and dependent sources, Modified Nodal Analysis,</span>
+        <span>and three fundamental network theorems — Thevenin’s, Norton’s and Superposition.</span>
+      </p>
+      <a class="explore" href="guide.html">Explore
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+  </main>
+  <script>
+    const screenIntro = document.querySelector('.start-screen');
+    screenIntro.querySelector('button').addEventListener('click', () => {
+      screenIntro.remove();
+      document.getElementById('title').focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>

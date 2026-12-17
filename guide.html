@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>General Instructions · Network Theorem</title>
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Welcome
+    </a>
+    <header>
+      <h1>General Instructions</h1>
+      <p>Select a step to see how to prepare your circuit for my Algorithm.</p>
+    </header>
+    <div class="guide">
+      <ol aria-label="Prepare your circuit">
+        <li>
+          <button type="button" aria-pressed="true" aria-controls="example" data-step="nodes">
+            <span class="number">01</span>
+            <span>
+              <strong>Number the nodes</strong>
+              First, point out all the nodes in your circuit, starting from node 0 (ground).
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" aria-controls="example" data-step="parts">
+            <span class="number">02</span>
+            <span>
+              <strong>Label each component</strong>
+              Mark every component with a component number, starting from 1.
+              <span class="note">You can start with any component. The voltage source doesn’t have to be first.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" aria-controls="example" data-step="controls">
+            <span class="number">03</span>
+            <span>
+              <strong>Mark dependent sources</strong>
+              For each dependent source, note down its controlling nodes or controlling branch.
+              <span class="note">
+                <span><b>Controlling nodes</b> are the starting (+) and ending (−) nodes of the component whose voltage controls the source.</span>
+                <span><b>Controlling branch</b> means the component whose current controls the source. Use its component number.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" aria-pressed="false" aria-controls="example" data-step="current">
+            <span class="number">04</span>
+            <span>
+              <strong>Choose a current direction</strong>
+              For a voltage source or a resistor, assume current in either direction. My Algorithm shows whether current flows with (+) or against (−) the reference direction.
+            </span>
+          </button>
+        </li>
+      </ol>
+
+      <figure id="example" data-step="nodes">
+        <div class="drawing">
+          <svg viewBox="0 0 600 354" class="circuit" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">Three-node DC circuit</title>
+            <desc id="diagram-desc">A 12 V source feeds a 2 ohm resistor between nodes 1 and 2. A 4 ohm resistor, a current-controlled current source and a voltage-controlled current source connect node 2 to ground.</desc>
+            <defs>
+              <path id="resistor" d="M-48 0h6l7-14 14 28 14-28 14 28 14-28 14 28 7-14h6"/>
+              <path id="arrow" d="M0 0h49m-9-7 9 7-9 7"/>
+              <g id="source">
+                <path d="M0-42 32 0 0 42-32 0Z"/>
+                <path d="M0 19V-18m-7 9 7-9 7 9"/>
+              </g>
+              <g id="junction"><circle r="5" fill="currentColor" stroke="none"/></g>
+            </defs>
+            <g class="wire">
+              <path d="M72 140V86h42M210 86H510V133M72 204v60h438v-47M252 86v41m0 96v41M390 86v47m0 84v47"/>
+              <circle cx="72" cy="172" r="32"/>
+              <path d="M64 159h16m-8-8v16m-8 18h16"/>
+              <use href="#resistor" transform="translate(162 86)"/>
+              <use href="#resistor" transform="translate(252 175) rotate(90)"/>
+              <use href="#source" transform="translate(390 175)"/>
+              <use href="#source" transform="translate(510 175) rotate(180)"/>
+              <path d="M252 264v37m-22 0h44m-36 9h28m-20 9h12"/>
+              <use href="#junction" x="72" y="86"/>
+              <use href="#junction" x="252" y="86"/>
+              <use href="#junction" x="390" y="86"/>
+              <use href="#junction" x="252" y="264"/>
+              <use href="#junction" x="390" y="264"/>
+            </g>
+            <g class="values">
+              <text x="162" y="130">2 Ω</text>
+              <text x="146" y="179">12 V</text>
+              <text x="208" y="182">4 Ω</text>
+              <text x="390" y="299">0.5 Iₓ</text>
+              <text x="510" y="299">(0.25 S) Vᵧ</text>
+            </g>
+            <g class="references">
+              <use href="#arrow" transform="translate(137 52)"/>
+              <text x="213" y="59">Iₓ</text>
+              <text x="299" y="146">+</text>
+              <text x="299" y="182">Vᵧ</text>
+              <text x="299" y="216">−</text>
+            </g>
+            <g class="node-labels">
+              <g class="first"><circle cx="72" cy="86" r="18"/><text x="72" y="86">1</text></g>
+              <circle cx="252" cy="86" r="18"/><text x="252" y="86">2</text>
+              <circle cx="252" cy="264" r="18"/><text x="252" y="264">0</text>
+            </g>
+            <g class="component-labels">
+              <g class="branch"><rect x="138" y="9" width="48" height="34" rx="7"/><text x="162" y="26">#1</text></g>
+              <g class="other">
+                <rect x="122" y="194" width="48" height="34" rx="7"/><text x="146" y="211">#2</text>
+                <rect x="184" y="194" width="48" height="34" rx="7"/><text x="208" y="211">#3</text>
+                <rect x="366" y="30" width="48" height="34" rx="7"/><text x="390" y="47">#4</text>
+                <rect x="486" y="30" width="48" height="34" rx="7"/><text x="510" y="47">#5</text>
+              </g>
+            </g>
+            <g class="directions">
+              <use href="#arrow" transform="translate(18 148) rotate(90)"/>
+              <text x="133" y="229">−2.4 A</text>
+              <text x="162" y="37">2.4 A</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true">
+          <p data-for="nodes">The bottom wire is node 0. Count it once, even though several components connect to it.</p>
+          <p data-for="parts" hidden>The 2 Ω resistor is component 1 and the 12 V source is component 2. Enter them in that order.</p>
+          <p data-for="controls" hidden>For Vᵧ, use node 2 (+) and node 0 (−). For Iₓ, use branch 1, the 2 Ω resistor.</p>
+          <p data-for="current" hidden>The Algorithm measures current from the first node to the second. Enter the + terminal first for the 12 V source. Here, −2.4 A means 2.4 A flows upward.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <a class="proceed" href="circuit.html">Proceed
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+    </a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>Enter Circuit Information · Network Theorem</title>
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="circuit.css">
+  <link rel="stylesheet" href="results.css">
+  <script src="circuit.js" defer></script>
+  <script src="engine.js" defer></script>
+  <link rel="stylesheet" href="schematic.css">
+  <script src="schematic.js" defer></script>
+  <link rel="stylesheet" href="theorems.css">
+  <script src="theorems.js" defer></script>
+  <script src="results.js" defer></script>
+</head>
+<body>
+  <main id="circuit-page">
+    <a class="back" href="guide.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Instructions
+    </a>
+    <header>
+      <h1>Enter Circuit Information</h1>
+    </header>
+
+    <section class="entry" aria-label="Circuit counts">
+      <figure id="example" data-step="nodes">
+        <div class="drawing">
+          <svg viewBox="0 0 520 240" class="circuit" role="img" aria-labelledby="example-title">
+            <title id="example-title">Example circuit with three nodes and five components</title>
+            <defs>
+              <path id="zigzag" d="M-36 0h4l5-11 11 22 11-22 10 22 11-22 11 22 5-11h4"/>
+              <g id="dependent">
+                <path d="M0-34 26 0 0 34-26 0Z"/>
+                <path d="M0 14V-14m-6 8 6-8 6 8"/>
+              </g>
+            </defs>
+            <path d="M52 88V52h48m72 0h294v26M52 136v36h414v-26M220 52v24m0 72v24M343 52v26m0 68v26"/>
+            <circle cx="52" cy="112" r="24"/>
+            <path d="M46 103h12m-6-6v12m-6 12h12"/>
+            <use href="#zigzag" transform="translate(136 52)"/>
+            <use href="#zigzag" transform="translate(220 112) rotate(90)"/>
+            <use href="#dependent" transform="translate(343 112)"/>
+            <use href="#dependent" transform="translate(466 112) rotate(180)"/>
+            <path d="M220 172v36m-18 0h36m-30 8h24m-17 8h10"/>
+            <g fill="currentColor" stroke="none">
+              <circle cx="52" cy="52" r="4"/><circle cx="220" cy="52" r="4"/>
+              <circle cx="343" cy="52" r="4"/><circle cx="220" cy="172" r="4"/>
+              <circle cx="343" cy="172" r="4"/>
+            </g>
+            <g class="node-labels">
+              <circle cx="52" cy="52" r="17"/><text x="52" y="52">1</text>
+              <circle cx="220" cy="52" r="17"/><text x="220" y="52">2</text>
+              <circle cx="220" cy="172" r="17"/><text x="220" y="172">0</text>
+            </g>
+            <g class="component-labels">
+              <rect x="115" y="2" width="42" height="30" rx="6"/><text x="136" y="17">#1</text>
+              <rect x="89" y="97" width="42" height="30" rx="6"/><text x="110" y="112">#2</text>
+              <rect x="244" y="97" width="42" height="30" rx="6"/><text x="265" y="112">#3</text>
+              <rect x="322" y="2" width="42" height="30" rx="6"/><text x="343" y="17">#4</text>
+              <rect x="445" y="2" width="42" height="30" rx="6"/><text x="466" y="17">#5</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Example circuit · <span id="caption">3 nodes</span></figcaption>
+      </figure>
+
+      <form novalidate>
+        <label for="count">Enter number of nodes in your circuit</label>
+        <p id="hint">Include node 0 (ground) in the total.</p>
+        <div class="counter">
+          <button type="button" id="less" aria-label="Decrease count" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <input id="count" name="count" type="text" inputmode="numeric" autocomplete="off"
+            placeholder="–" aria-describedby="hint error" required>
+          <button type="button" id="more" aria-label="Increase count">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </div>
+        <p id="error" role="alert"></p>
+        <button type="submit" class="proceed">
+          <span>Continue</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <div class="totals" hidden>
+      <button type="button" data-edit="nodes">
+        <span></span> nodes
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>
+      </button>
+      <button type="button" data-edit="components" hidden>
+        <span></span> components
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg>
+      </button>
+    </div>
+
+    <section class="library" hidden aria-labelledby="menu-title">
+      <h2 id="menu-title" tabindex="-1">Available Components</h2>
+      <div class="progress">
+        <span id="progress" role="status"></span>
+        <button type="button" id="review" hidden>Review entries</button>
+      </div>
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <path id="polarity" d="M-13 0h9m-4.5-4.5v9M4 0h9"/>
+          <path id="current" d="M-11 0h22m-7-6 7 6-7 6"/>
+          <path id="diamond" d="M-50 0h25L0-19 25 0 0 19-25 0M25 0h25"/>
+        </defs>
+      </svg>
+      <ol aria-label="Component types">
+        <li>
+          <span class="number">1</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-label="Battery or DC voltage source" role="img">
+            <path d="M-85 0h30m0-16v32m10-24V8m0-8h30"/>
+            <text x="0" y="5" class="or">or</text>
+            <g transform="translate(50 0)">
+              <path d="M-35 0h16m38 0h16"/><circle r="19"/><use href="#polarity"/>
+            </g>
+          </svg>
+          <span>Independent voltage source <span class="alias">/ Battery</span></span>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">2</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <path d="M-50 0h18l5-11 11 22 11-22 10 22 11-22 11 22 5-11h18"/>
+          </svg>
+          <span>Resistor</span>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">3</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <path d="M-50 0h31m38 0h31"/><circle r="19"/><use href="#current"/>
+          </svg>
+          <span>Independent current source</span>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">4</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <use href="#diamond"/><use href="#current"/>
+            <text x="69" y="6">βIₓ</text>
+          </svg>
+          <span>Current dependent current source</span>
+          <abbr title="Current dependent current source">CDCS</abbr>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">5</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <use href="#diamond"/><use href="#polarity"/>
+            <text x="69" y="6">rIₓ</text>
+          </svg>
+          <span>Current dependent voltage source</span>
+          <abbr title="Current dependent voltage source">CDVS</abbr>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">6</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <use href="#diamond"/><use href="#polarity"/>
+            <text x="69" y="6">μVₓ</text>
+          </svg>
+          <span>Voltage dependent voltage source</span>
+          <abbr title="Voltage dependent voltage source">VDVS</abbr>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+        <li>
+          <span class="number">7</span>
+          <svg class="symbols" viewBox="-90 -25 180 50" aria-hidden="true">
+            <use href="#diamond"/><use href="#current"/>
+            <text x="69" y="6">gVₓ</text>
+          </svg>
+          <span>Voltage dependent current source</span>
+          <abbr title="Voltage dependent current source">VDCS</abbr>
+          <button type="button" class="pick" aria-haspopup="dialog">Select</button>
+        </li>
+      </ol>
+      <div id="entries" hidden></div>
+      <button id="proceed" type="button" class="proceed" hidden>Proceed
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="part-title" aria-describedby="part-progress">
+    <form id="part-form" autocomplete="off" novalidate>
+      <button type="button" id="cancel" aria-label="Cancel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg>
+      </button>
+      <p id="part-progress"></p>
+      <div id="part-symbol" aria-hidden="true"></div>
+      <h2 id="part-title"></h2>
+      <div id="fields"></div>
+      <p id="part-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="change-type">Change type</button>
+        <button type="submit" class="proceed">Save component</button>
+      </div>
+    </form>
+  </dialog>
+
+  <main id="results" hidden>
+    <button type="button" class="back" id="edit-circuit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Edit circuit
+    </button>
+    <header>
+      <h1 tabindex="-1">Circuit Information</h1>
+      <div class="summary">
+        <span>Total nodes <b id="result-nodes"></b></span>
+        <span>Total components <b id="result-count"></b></span>
+      </div>
+    </header>
+    <div class="table-window" tabindex="0" role="region" aria-label="Circuit information">
+      <table id="circuit-data" aria-label="Circuit components in input order">
+        <thead>
+          <tr>
+            <th scope="col">#</th><th scope="col">Type</th><th scope="col">Node1</th>
+            <th scope="col">Node2</th><th scope="col">Value</th><th scope="col">ControlNode1</th>
+            <th scope="col">ControlNode2</th><th scope="col">ControlBranch</th><th scope="col">Gain</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="solve-status" role="status"></p>
+    <section id="equation" aria-label="Matrix equation A times X equals B" hidden>
+      <div class="matrix" id="matrix-a">
+        <h2>Matrix A</h2>
+        <div class="table-window" role="region" tabindex="0" aria-label="Matrix A"></div>
+      </div>
+      <span class="operator" aria-hidden="true">×</span>
+      <div class="matrix" id="matrix-x">
+        <h2>Matrix X</h2>
+        <div class="table-window" role="region" tabindex="0" aria-label="Matrix X"></div>
+      </div>
+      <span class="operator" aria-hidden="true">=</span>
+      <div class="matrix" id="matrix-b">
+        <h2>Matrix B</h2>
+        <div class="table-window" role="region" tabindex="0" aria-label="Matrix B"></div>
+      </div>
+    </section>
+    <div id="matrix-pages" hidden>
+      <button type="button" id="prev-page">← Previous rows</button>
+      <span role="status"></span>
+      <button type="button" id="next-page">Next rows →</button>
+    </div>
+    <button type="button" class="proceed" id="to-solutions" hidden>Proceed
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+    </button>
+  </main>
+  <main id="solutions" hidden>
+    <button type="button" class="back" id="to-matrices">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Matrices
+    </button>
+    <header>
+      <h1 tabindex="-1">Circuit Solutions</h1>
+      <p>Node voltages are relative to ground (node 0).</p>
+    </header>
+    <div class="readings">
+      <section>
+        <svg viewBox="0 0 100 40" aria-hidden="true"><path d="M12 10h76M50 10v14m-13 0h26m-21 6h16m-11 6h6"/><circle cx="50" cy="10" r="4" fill="currentColor"/></svg>
+        <h2 id="potentials-title">Node Voltages</h2>
+        <table aria-labelledby="potentials-title"><tbody id="potentials"></tbody></table>
+      </section>
+      <section>
+        <svg viewBox="0 0 100 40" aria-hidden="true"><path d="M9 24h17l4-9 8 18 8-18 8 18 8-18 8 18 4-9h17M11 7h10m-5-5v10m63-5h10"/></svg>
+        <h2 id="drops-title">Voltage Drops</h2>
+        <table aria-labelledby="drops-title"><tbody id="drops"></tbody></table>
+      </section>
+      <section>
+        <svg viewBox="0 0 100 40" aria-hidden="true"><path d="M9 24h17l4-9 8 18 8-18 8 18 8-18 8 18 4-9h17M29 7h42m-7-5 7 5-7 5"/></svg>
+        <h2 id="currents-title">Branch Currents</h2>
+        <table aria-labelledby="currents-title"><tbody id="currents"></tbody></table>
+      </section>
+    </div>
+    <p class="sign-note">A negative voltage drop means the ending node is at a higher potential.<br>
+      A negative current flows from the ending node to the starting node.</p>
+    <button class="proceed" type="button" id="open-schematic">Interactive Circuit
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+    </button>
+  </main>
+
+  <main id="schematic" hidden>
+    <button class="back" type="button" id="back-solutions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Solutions
+    </button>
+    <header>
+      <h1 tabindex="-1">Interactive Circuit</h1>
+      <p>Hover or tap a node or component to see its readings.</p>
+    </header>
+    <div class="zoom-tools" aria-label="Diagram size" role="group">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-fit">Fit</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    </div>
+    <div id="diagram-window" tabindex="0" role="region" aria-label="Scrollable circuit diagram">
+      <svg id="network" role="group" aria-label="Circuit connections"></svg>
+    </div>
+    <div class="meter" role="status" aria-live="polite" aria-atomic="true">
+      <h2 id="meter-title"></h2>
+      <p id="meter-detail"></p>
+    </div>
+    <button class="proceed" id="explore-theorems" type="button">Explore Theorems
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+    </button>
+    <button class="proceed" id="select-source" hidden>Select</button>
+    <section id="contribution" hidden>
+      <button class="proceed" type="button">Switch Source</button>
+      <details>
+        <summary>View all contributions from this source</summary>
+        <div>
+          <table><thead><tr><th>Node</th><th>Voltage</th></tr></thead><tbody></tbody></table>
+          <table><thead><tr><th>Component</th><th>Voltage drop</th><th>Current</th></tr></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </section>
+    <button class="proceed" id="view-equivalent" hidden>View Results
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+    </button>
+  </main>
+
+  <main id="equivalent" hidden>
+    <button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>Change load</button>
+    <header>
+      <h1 tabindex="-1"></h1>
+      <p></p>
+    </header>
+    <p role="status"></p>
+    <dl><div><dt></dt><dd></dd></div><div><dt>Equivalent resistance</dt><dd></dd></div></dl>
+    <figure tabindex="0" aria-label="Equivalent circuit"></figure>
+    <div id="load-controls" hidden>
+      <p aria-live="polite"></p>
+      <button type="button" class="proceed">Connect Load</button>
+    </div>
+  </main>
+
+  <main id="theorems" hidden>
+    <button class="back" id="back-interactive" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2m8-8-8 8 8 8"/></svg>
+      Interactive Circuit
+    </button>
+    <header>
+      <h1 tabindex="-1">Network Theorems</h1>
+      <p>Choose one theorem to explore your circuit.</p>
+    </header>
+    <div class="theorem-options">
+      <button type="button" data-choice="1">
+        <svg viewBox="0 0 260 164" aria-hidden="true">
+          <path data-draw="850 2600" d="M47 67V38h48l6-11 12 22 12-22 12 22 12-22 12 22 6-11h44"/>
+          <path data-draw="950 2500" d="M47 113v25h164"/>
+          <circle data-draw="0 800" cx="47" cy="90" r="23"/><path data-draw="550 430" d="M41 81h12m-6-6v12m-6 12h12"/>
+          <circle data-draw="3350 420" cx="216" cy="38" r="5"/><circle data-draw="3350 420" cx="216" cy="138" r="5"/>
+          <text data-draw="2150 550" x="131" y="17">Rₜₕ</text><text data-draw="800 480" x="91" y="97">Vₜₕ</text>
+          <text data-draw="3900 600" x="238" y="44">A</text><text data-draw="3900 600" x="238" y="144">B</text>
+        </svg>
+        <span class="choice-title">Thevenin’s Theorem</span>
+        <span class="choice-description">Find the equivalent voltage source and series resistance seen by the load.</span>
+        <span class="choose">Select →</span>
+      </button>
+      <button type="button" data-choice="2">
+        <svg viewBox="0 0 260 164" aria-hidden="true">
+          <path data-draw="850 2350" d="M47 65V38h164"/>
+          <path data-draw="950 2250" d="M47 111v27h164"/>
+          <path data-draw="2200 1800" d="M145 38v18l-10 6 20 10-20 10 20 10-20 10 20 10-10 6v20"/>
+          <circle data-draw="0 800" cx="47" cy="88" r="23"/><path data-draw="550 430" d="M47 101V75m-6 8 6-8 6 8"/>
+          <circle data-draw="2100 300" cx="145" cy="38" r="3" fill="currentColor"/><circle data-draw="2200 300" cx="145" cy="138" r="3" fill="currentColor"/>
+          <circle data-draw="3150 450" cx="216" cy="38" r="5"/><circle data-draw="3150 450" cx="216" cy="138" r="5"/>
+          <text data-draw="800 480" x="90" y="95">Iₙ</text><text data-draw="3250 520" x="181" y="95">Rₙ</text>
+          <text data-draw="3900 600" x="238" y="44">A</text><text data-draw="3900 600" x="238" y="144">B</text>
+        </svg>
+        <span class="choice-title">Norton’s Theorem</span>
+        <span class="choice-description">Find the equivalent current source and parallel resistance seen by the load.</span>
+        <span class="choose">Select →</span>
+      </button>
+      <button type="button" data-choice="3">
+        <svg viewBox="0 0 260 164" aria-hidden="true">
+          <path data-draw="680 2650" d="M28 69V38h72v19l-9 6 18 10-18 10 18 10-18 10 18 10-9 6v19H28v-31"/>
+          <path data-draw="1180 2650" d="M160 69V38h72v19l-9 6 18 10-18 10 18 10-18 10 18 10-9 6v19h-72v-31"/>
+          <circle data-draw="0 670" cx="28" cy="88" r="19"/><circle data-draw="500 670" cx="160" cy="88" r="19"/>
+          <path data-draw="420 400" d="M23 81h10m-5-5v10m-5 9h10"/>
+          <path data-draw="920 400" d="M160 99V77m-5 7 5-7 5 7"/>
+          <path data-draw="1750 450" d="M120 88h16m-8-8v16"/>
+          <path data-draw="3250 590" d="M47 22h32m-7-5 7 5-7 5"/>
+          <path data-draw="3750 590" d="M179 22h32m-7-5 7 5-7 5"/>
+          <text data-draw="3830 420" x="65" y="95">I₁</text><text data-draw="4080 420" x="197" y="95">I₂</text>
+        </svg>
+        <span class="choice-title">Superposition</span>
+        <span class="choice-description">See how each independent source contributes to the total voltages and currents.</span>
+        <span class="choose">Select →</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>

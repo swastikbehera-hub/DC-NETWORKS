@@ -1,0 +1,96 @@
+#open-schematic { justify-self: center; }
+#schematic {
+  width: min(93%, 1460px);
+  padding: 34px 0;
+  grid-template-columns: minmax(0,1fr);
+  row-gap: clamp(16px, 3vh, 32px);
+}
+#schematic h1 { font-size: clamp(42px, 4.5vw, 72px); outline: none; }
+#schematic .back { left: 2%; }
+#schematic .wave { margin-bottom: 12px; }
+.zoom-tools {
+  position: absolute;
+  top: clamp(18px,4.5vh,64px);
+  right: 2%;
+  display: flex;
+  align-items: center;
+}
+.zoom-tools button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #e1dbcf;
+  font: 22px "Segoe UI", sans-serif;
+}
+.zoom-tools #zoom-fit { font-size: 15px; }
+.zoom-tools button:hover { background: #ffffff15; }
+.zoom-tools button:disabled { opacity: .35; }
+#diagram-window {
+  overflow: auto;
+  max-height: 59vh;
+  scrollbar-color: #736e65 transparent;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at center, #151514aa, #18181744 56%, transparent 77%);
+}
+#network {
+  margin: auto;
+  stroke: currentColor;
+  stroke-width: 2.35;
+  color: #d4cfc6;
+  background: radial-gradient(circle, #faf4e91c .85px, transparent 1px) center / 20px 20px;
+  user-select: none;
+}
+#network text {
+  fill: currentColor;
+  stroke: none;
+  font: 16px "Segoe UI", Arial, sans-serif;
+}
+#network [role=button] { outline: none; cursor: pointer; }
+#network .wire { stroke: #bcb8af; }
+#network .junction { stroke: none; fill: #d4cfc6; }
+#network .wire-hit { stroke: transparent; stroke-width: 18; }
+#network .part-hit { stroke: none; fill: transparent; }
+#network .part { color: #f3ede2; }
+#network .part-label { font-weight: 600; }
+#network .part-value { fill: #c2bdb6; }
+#network .node-dot { fill: #ece6da; stroke: #171717; }
+#network .node-index { fill: #181818; font-size: 18px; font-weight: 600; }
+#network .live .wire, #network .live .symbol { stroke: #fff; stroke-width: 3.6; }
+#network .live .part-value, #network .live .junction { fill: white; }
+#network .halo, #network .flow { opacity: 0; pointer-events: none; }
+#network .halo { fill: #faf4e915; stroke: #faf4e9a0; stroke-width: 1.2; }
+#network .live .halo, #network .live .flow { opacity: 1; }
+#network .flow { stroke: #fff; stroke-width: 3; }
+#network .live .node-dot { fill: white; }
+#network .live .part-label { fill: white; }
+#network [role=button]:focus-visible .halo { opacity: 1; stroke: white; }
+.meter { min-height: 106px; text-align: center; }
+.meter::before { content:""; display:block; width: 48px; border-top: 1px solid #a39e95; margin:0 auto 19px; }
+.meter h2 { font-size: clamp(25px, 2.3vw, 36px); margin: 0; }
+.meter p { margin-top: 9px; color: #dad4ca; font: 17px/1.6 "Segoe UI", sans-serif; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+#network :is(.node-dot, .node-index, .junction, .halo) { transform-box: fill-box; transform-origin: center; }
+  #network .halo, #network .flow, #network .wire, #network .symbol { transition: opacity .15s, stroke-width .15s, stroke .15s; }
+}
+@media (max-width: 800px) {
+  #schematic { padding-top: 74px; align-content: start; }
+  #schematic h1 { font-size: clamp(32px,8.8vw,48px); }
+  #schematic .back, .zoom-tools { top: 14px; }
+  #schematic .wave { display: none; }
+  #diagram-window { max-height: 48svh; }
+  .meter p { font-size: 15px; }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  #solutions { padding-block: 18px; row-gap: 18px; }
+  #solutions .readings :is(th,td) { padding-block: 6px; }
+  #schematic .back, .zoom-tools { top: 2.5vh; }
+}
+/* Keep the selection instructions available when choosing a load or source. */
+#schematic:not(.picking) .meter, #schematic.picking .reading { display: none; }
+#network [data-sign="positive"] { --flow-color: #69e5a0; }
+#network [data-sign="negative"] { --flow-color: #ff7575; }
+#network .flow { stroke: var(--flow-color, #cbc6bc); }
+#network .reading { pointer-events: none; }
+#network .reading rect { fill: #191918; stroke: #ffffff38; stroke-width: 1; }
+#network .reading text { fill: var(--flow-color, #faf4e9); font-weight: 600; }

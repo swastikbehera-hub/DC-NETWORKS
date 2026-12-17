@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Worked example · Network Theorem</title>
+  <link rel="stylesheet" href="example.css">
+  <script src="example.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav><a href="guide.html"><span aria-hidden="true">←</span> Instructions</a>
+      <img src="assets/title.svg" width="120" alt="Network Theorem">
+    </nav>
+    <header>
+      <div>
+        <p class="kicker">Worked example</p>
+        <h1>DC circuit analysis</h1>
+      </div>
+      <p>5 nodes <b>·</b> 9 components</p>
+    </header>
+    <div class="workspace">
+      <section class="drawing" aria-label="Circuit and node voltages">
+        <div id="schematic" class="scroll" tabindex="0" aria-label="Circuit diagram">
+<svg role="img" xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1480 590"><title>DC network with four dependent sources</title>
+<polyline points="110 270 110 140 186 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="186 140 195 124 204 140 213 156 222 140 231 124 240 140 249 156 258 140 267 124 276 140 285 156 294 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="294 140 687 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="687 140 740 87 793 140 740 193 687 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="793 140 1186 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline id="part-8" points="1186 140 1195 124 1204 140 1213 156 1222 140 1231 124 1240 140 1249 156 1258 140 1267 124 1276 140 1285 156 1294 140" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="1294 140 1370 140 1370 262" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="110 360 110 490 1370 490 1370 368" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="110" cy="315" r="45" fill="none" stroke="#d5eaff" stroke-width="4"/>
+<polyline points="101 295 119 295" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="110 286 110 304" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="101 335 119 335" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<text x="56" y="217.52" font-size="28" fill="#d5eaff" font-weight="700">12 V</text>
+<polyline points="370 140 370 262" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="370 368 370 490" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="370" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="370" cy="490" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<polyline points="610 140 610 262" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="610 368 610 490" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="610" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="610" cy="490" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<polyline points="870 140 870 262" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="870 368 870 490" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="870" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="870" cy="490" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<polyline points="1110 140 1110 262" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="1110 368 1110 490" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="1110" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="1110" cy="490" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="110" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<circle cx="1370" cy="140" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<text x="110" y="110.56" font-size="34" fill="#d5eaff" font-weight="700">S</text>
+<text x="610" y="110.56" font-size="34" fill="#d5eaff" font-weight="700">A</text>
+<text x="870" y="110.56" font-size="34" fill="#d5eaff" font-weight="700">B</text>
+<text x="1370" y="110.56" font-size="34" fill="#d5eaff" font-weight="700">C</text>
+<text x="197" y="104.2" font-size="30" fill="#d5eaff" font-weight="700">R</text>
+<text x="214" y="109.936" font-size="20.4" fill="#d5eaff" font-weight="700">1</text>
+<text x="267" y="104.2" font-size="30" fill="#d5eaff" font-weight="400">2 Ω</text>
+<text x="1197" y="104.2" font-size="30" fill="#d5eaff" font-weight="700">R</text>
+<text x="1214" y="109.936" font-size="20.4" fill="#d5eaff" font-weight="700">3</text>
+<text x="1267" y="104.2" font-size="30" fill="#d5eaff" font-weight="400">2 Ω</text>
+<polyline points="191 47 279 47" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline points="291 47 271 38 271 56" stroke="none" stroke-width="1" fill="#52daff"/>
+<text x="152" y="57.2" font-size="30" fill="#52daff" font-weight="700">I</text>
+<text x="169" y="62.936" font-size="20.4" fill="#52daff" font-weight="700">x</text>
+<polyline points="710 140 728 140" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="719 131 719 149" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="752 140 770 140" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<text x="740" y="37.48" font-size="22" fill="#75f4cc" font-weight="700">VCVS</text>
+<text x="719" y="74.86" font-size="29" fill="#d5eaff" font-weight="400">0.5</text>
+<text x="761" y="75.2" font-size="30" fill="#52daff" font-weight="700">V</text>
+<text x="778" y="80.936" font-size="20.4" fill="#52daff" font-weight="700">x</text>
+<polyline points="557 315 610 262 663 315 610 368 557 315" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="817 315 870 262 923 315 870 368 817 315" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="1317 315 1370 262 1423 315 1370 368 1317 315" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="610 340 610 302" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="610 286 599 309 621 309" stroke="none" stroke-width="1" fill="#d5eaff"/>
+<polyline points="870 340 870 302" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="870 286 859 309 881 309" stroke="none" stroke-width="1" fill="#d5eaff"/>
+<polyline points="1361 294 1379 294" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="1370 285 1370 303" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline points="1361 336 1379 336" stroke="#d5eaff" stroke-width="3.5" fill="none"/>
+<polyline id="part-3" points="370 261 354 270 370 279 386 288 370 297 354 306 370 315 386 324 370 333 354 342 370 351 386 360 370 369" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<text x="295" y="304.2" font-size="30" fill="#d5eaff" font-weight="700">R</text>
+<text x="312" y="309.936" font-size="20.4" fill="#d5eaff" font-weight="700">2</text>
+<text x="295" y="347.2" font-size="30" fill="#d5eaff" font-weight="400">4 Ω</text>
+<text x="423" y="325.2" font-size="30" fill="#52daff" font-weight="700">V</text>
+<text x="440" y="330.936" font-size="20.4" fill="#52daff" font-weight="700">x</text>
+<polyline points="419 248 437 248" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline points="428 239 428 257" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline points="419 382 437 382" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline id="part-7" points="1110 261 1094 270 1110 279 1126 288 1110 297 1094 306 1110 315 1126 324 1110 333 1094 342 1110 351 1126 360 1110 369" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<text x="1175" y="304.2" font-size="30" fill="#d5eaff" font-weight="700">R</text>
+<text x="1192" y="309.936" font-size="20.4" fill="#d5eaff" font-weight="700">L</text>
+<text x="1185" y="347.2" font-size="30" fill="#d5eaff" font-weight="400">4 Ω</text>
+<text x="1047" y="325.2" font-size="30" fill="#52daff" font-weight="700">V</text>
+<text x="1064" y="330.936" font-size="20.4" fill="#52daff" font-weight="700">y</text>
+<polyline points="1043 248 1061 248" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline points="1052 239 1052 257" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<polyline points="1043 382 1061 382" stroke="#52daff" stroke-width="3.5" fill="none"/>
+<text x="751" y="299.48" font-size="22" fill="#75f4cc" font-weight="700">VCCS</text>
+<text x="720" y="342.84" font-size="26" fill="#d5eaff" font-weight="400">(0.25 S)</text>
+<text x="786" y="343.52" font-size="28" fill="#52daff" font-weight="700">V</text>
+<text x="803" y="349.4736" font-size="19.04" fill="#52daff" font-weight="700">y</text>
+<text x="980" y="299.48" font-size="22" fill="#75f4cc" font-weight="700">CCCS</text>
+<text x="961" y="343.52" font-size="28" fill="#d5eaff" font-weight="400">0.5</text>
+<text x="999" y="343.52" font-size="28" fill="#52daff" font-weight="700">I</text>
+<text x="1016" y="349.4736" font-size="19.04" fill="#52daff" font-weight="700">x</text>
+<text x="1250" y="216.48" font-size="22" fill="#75f4cc" font-weight="700">CCVS</text>
+<text x="1231" y="261.18" font-size="27" fill="#d5eaff" font-weight="400">(1 Ω)</text>
+<text x="1278" y="261.52" font-size="28" fill="#52daff" font-weight="700">I</text>
+<text x="1295" y="267.4736" font-size="19.04" fill="#52daff" font-weight="700">x</text>
+<polyline points="740 490 740 527" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<circle cx="740" cy="490" r="7" fill="#d5eaff" stroke="#d5eaff" stroke-width="4"/>
+<polyline points="710 527 770 527" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="720 539 760 539" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<polyline points="730 551 750 551" stroke="#d5eaff" stroke-width="4" fill="none"/>
+<text x="818" y="548.84" font-size="26" fill="#d5eaff" font-weight="400">0 V</text>
+</svg>
+        </div>
+        <button type="button" id="zoom" aria-controls="schematic" aria-expanded="false">Enlarge circuit</button>
+        <dl class="nodes">
+          <div><dt>Ground · 0</dt><dd>0 V</dd></div>
+          <div><dt>S · 1</dt><dd>12 V</dd></div>
+          <div><dt>A · 2</dt><dd>8 V</dd></div>
+          <div><dt>B · 3</dt><dd>4 V</dd></div>
+          <div><dt>C · 4</dt><dd>2 V</dd></div>
+        </dl>
+      </section>
+      <section class="controls" aria-label="Example results">
+        <fieldset>
+          <legend>Theorem</legend>
+          <div class="choices">
+            <label><input type="radio" name="method" value="thevenin">Thévenin</label>
+            <label><input type="radio" name="method" value="norton" checked>Norton</label>
+            <label><input type="radio" name="method" value="superposition">Superposition</label>
+          </div>
+        </fieldset>
+        <div id="load-settings">
+          <label for="load">Load resistor</label>
+          <select id="load">
+            <option value="3">3　 R₂　 ·　4 Ω　 (A → 0)</option>
+            <option value="7" selected>7　 Rʟ　 ·　4 Ω　 (B → 0)</option>
+            <option value="8">8　 R₃　 ·　2 Ω　 (B → C)</option>
+          </select>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <dl id="readings">
+            <div><dt id="quantity"></dt><dd id="primary"></dd></div>
+            <div><dt id="secondary-label"></dt><dd id="secondary"></dd></div>
+          </dl>
+          <p id="explanation"></p>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>Component voltages and currents</summary>
+      <p>Values are for the complete circuit. Each arrow gives the voltage and current reference direction. R₁ controls two sources, so it stays connected.</p>
+      <div class="scroll" tabindex="0" aria-label="Component results">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Component</th><th scope="col">Nodes</th><th scope="col">Voltage</th><th scope="col">Current</th></tr></thead>
+          <tbody>
+          <tr data-index="1"><td>1</td><th scope="row">12 V source</th><td>S → 0</td><td>12.00 V</td><td>-2.00 A</td></tr>
+          <tr data-index="2"><td>2</td><th scope="row">R₁ · 2 Ω</th><td>S → A</td><td>4.00 V</td><td>2.00 A</td></tr>
+          <tr data-index="3"><td>3</td><th scope="row">R₂ · 4 Ω</th><td>A → 0</td><td>8.00 V</td><td>2.00 A</td></tr>
+          <tr data-index="4"><td>4</td><th scope="row">VCCS</th><td>0 → A</td><td>-8.00 V</td><td>1.00 A</td></tr>
+          <tr data-index="5"><td>5</td><th scope="row">VCVS</th><td>A → B</td><td>4.00 V</td><td>1.00 A</td></tr>
+          <tr data-index="6"><td>6</td><th scope="row">CCCS</th><td>0 → B</td><td>-4.00 V</td><td>1.00 A</td></tr>
+          <tr data-index="7"><td>7</td><th scope="row">R<sub>L</sub> · 4 Ω</th><td>B → 0</td><td>4.00 V</td><td>1.00 A</td></tr>
+          <tr data-index="8"><td>8</td><th scope="row">R₃ · 2 Ω</th><td>B → C</td><td>2.00 V</td><td>1.00 A</td></tr>
+          <tr data-index="9"><td>9</td><th scope="row">CCVS</th><td>C → 0</td><td>2.00 V</td><td>1.00 A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Modified Nodal Analysis</summary>
+      <p>Each row of A × X = B represents one circuit equation. The solution vector X lists the voltages at S, A, B and C, followed by the currents through components 1, 9 and 5.</p>
+      <div class="scroll" tabindex="0" aria-label="Matrix equation">
+        <table class="matrix" aria-label="A times X equals B">
+          <thead><tr><th colspan="7" scope="colgroup">A</th><th scope="col">X</th><th scope="col">B</th></tr></thead>
+          <tbody>
+            <tr><td>0.50</td><td>−0.50</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>12</td><td>0</td></tr>
+            <tr><td>−0.50</td><td>0.75</td><td>−0.25</td><td>0</td><td>0</td><td>0</td><td>1</td><td>8</td><td>0</td></tr>
+            <tr><td>−0.25</td><td>0.25</td><td>0.75</td><td>−0.50</td><td>0</td><td>0</td><td>−1</td><td>4</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>−0.50</td><td>0.50</td><td>0</td><td>1</td><td>0</td><td>2</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>−2</td><td>12</td></tr>
+            <tr><td>−0.50</td><td>0.50</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>0</td><td>0.50</td><td>−1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <footer>Results from the C solver for this fixed circuit, rounded to two decimal places.</footer>
+  </main>
+</body>
+</html>

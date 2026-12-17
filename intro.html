@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Group 5 · Network Theorem</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0; background:#000; color:#faf4e9;
+  min-height:100vh; min-height:100dvh; display:grid; place-items:center;
+  overflow:hidden;
+}
+button {
+  color:inherit; background:transparent; border:1px solid #faf4e999; border-radius:99px;
+  padding:1.06em 2.35em 1.06em 2.65em; cursor:pointer;
+  font:500 clamp(14px,1.15vw,18px)/1.2 "Segoe UI",sans-serif; letter-spacing:.3em;
+  transition:background .22s,color .22s;
+}
+button:hover,button:focus-visible {background:#faf4e9;color:#000}
+button:focus-visible {outline:2px solid #faf4e9;outline-offset:6px}
+h1 {
+  margin:0; font:400 min(16vw,20vh,116px)/1.15 "Baskerville Old Face",Baskerville,"Times New Roman",serif;
+  letter-spacing:-.025em; white-space:nowrap; outline:none;
+}
+.frame {display:flex;align-items:baseline;gap:.24em}
+.word {display:flex}
+.mask {display:block;overflow:hidden;padding:.18em .08em .15em;margin-inline:-.08em}
+.glyph {display:block;transform:translateY(146%)}
+@media (prefers-reduced-motion: reduce) {
+  .glyph {transform:none}
+  button {transition:none}
+}
+h1 { grid-area: 1 / 1; }
+#presenting { font-size: min(10.5vw, 15vh, 88px); }
+#presenting .frame { gap: .25em; }
+</style>
+</head>
+<body>
+<button type="button">START</button>
+<h1 hidden tabindex="-1" aria-label="Group 5">
+  <span class="frame" aria-hidden="true">
+    <span class="word"></span>
+    <span class="mask"><span class="glyph">5</span></span>
+  </span>
+</h1>
+<h1 id="presenting" hidden tabindex="-1" aria-label="Presenting to you">
+  <span class="frame" aria-hidden="true"></span>
+</h1>
+<script>
+const start = document.querySelector('button');
+const title = document.querySelector('h1');
+
+const word = title.querySelector('.word');
+function addLetters(container, value) {
+  for (const letter of value) {
+  const mask = document.createElement('span');
+  mask.className = 'mask';
+  const glyph = document.createElement('span');
+  glyph.className = 'glyph';
+  glyph.textContent = letter;
+  mask.append(glyph);
+    container.append(mask);
+  }
+}
+addLetters(word, 'Group');
+const presenting = document.querySelector('#presenting');
+for (const value of presenting.getAttribute('aria-label').split(' ')) {
+  const part = document.createElement('span');
+  part.className = 'word';
+  addLetters(part, value);
+  presenting.querySelector('.frame').append(part);
+}
+start.addEventListener('click', async () => {
+  start.disabled = true;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) await start.animate([{opacity:1},{opacity:0}],180).finished;
+  start.hidden = true;
+  title.hidden = false;
+  title.focus();
+  if (reduced) {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    title.hidden = true;
+    presenting.hidden = false;
+    presenting.focus();
+    return;
+  }
+
+  const letters = [...word.querySelectorAll('.glyph')];
+  const stagger = 145, rise = 630;
+  const cue = letters.length * stagger;
+  const lift = [
+    {transform:'translateY(146%)',offset:0,easing:'cubic-bezier(.22,.58,.33,1)'},
+    {transform:'translateY(-7%)',offset:.57,easing:'ease-in-out'},
+    {transform:'translateY(1.7%)',offset:.8,easing:'ease-out'},
+    {transform:'translateY(0)',offset:1}
+  ];
+  const total = cue + rise;
+  letters.forEach((glyph,i)=>glyph.animate(lift,{duration:rise,delay:i*stagger,fill:'both'}));
+  title.querySelector('.frame > .mask > .glyph').animate(lift,{duration:rise,delay:cue,fill:'both'});
+
+  // The first letters enter on the left while the numeral recedes at center.
+  const retreat = title.animate([
+    {transform:'scale(1)'}, {transform:'scale(0)'}
+  ], {delay:total, duration:460, easing:'cubic-bezier(.58,0,.22,1)', fill:'forwards'});
+  presenting.hidden = false;
+  const enter = total + 165;
+  presenting.animate([
+    {transform:'translateY(.42em) scale(.91)'}, {transform:'translateY(0) scale(1)'}
+  ], {delay:enter, duration:1030, easing:'cubic-bezier(.22,.62,.22,1)', fill:'both'});
+  presenting.querySelectorAll('.glyph').forEach((glyph,i) => {
+    glyph.animate(lift, {delay:enter + i*44, duration:440, fill:'both'});
+  });
+  await retreat.finished;
+  title.hidden = true;
+  presenting.focus({preventScroll:true});
+},{once:true});
+</script>
+</body>
+</html>

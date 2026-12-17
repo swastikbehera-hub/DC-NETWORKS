@@ -1,0 +1,183 @@
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+
+body {
+  background: #0c0c0c;
+  color: #faf4e9;
+  font-family: "Century Gothic", "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 180svh;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  container-type: inline-size;
+}
+
+/* Show only the photograph from the approved composition. The extra
+   radial fade retains the thin arcs above the coil, clear of the text. */
+.laboratory {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: min(100%, 62.6cqw);
+  top: 50%;
+  transform: translateY(-50%);
+  background: url("assets/tesla-lab.png") center / 100% auto no-repeat;
+  mask-image: linear-gradient(to right, transparent 67%, black 71%),
+              radial-gradient(ellipse 23% 24% at 83% 88%, black 54%, transparent),
+              radial-gradient(ellipse 27% 21% at 82% 20%, black 60%, transparent);
+}
+
+.introduction {
+  width: 62%;
+  margin-inline-start: 5.8%;
+  padding-block: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.wave {
+  width: max(45px, 5.8cqw);
+  margin-bottom: 2cqw;
+}
+
+.group-name {
+  margin-bottom: clamp(10px, 1.25cqw, 22px);
+  font: 400 clamp(20px, 2.1cqw, 38px)/1.15 "Baskerville Old Face", Baskerville, "Times New Roman", serif;
+  letter-spacing: .04em;
+  --rise: 5px;
+}
+
+.eyebrow {
+  color: #eee8df;
+  font-size: max(12px, 1.38cqw);
+  text-transform: uppercase;
+  letter-spacing: .38em;
+  padding-left: .38em;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 1.8cqw 0 1.2cqw;
+  font: 400 7.28cqw/1.08 "Baskerville Old Face", Baskerville, "Times New Roman", serif;
+  letter-spacing: -.012em;
+}
+
+.description {
+  color: #d8d3cd;
+  font-size: max(16px, 1.45cqw);
+  line-height: 1.52;
+  text-wrap: balance;
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7em;
+  min-height: 46px;
+  margin-top: 2.8cqw;
+  padding: .66em 2.25em;
+  border-radius: 99em;
+  background: #f7f0e3;
+  color: #10100f;
+  text-decoration: none;
+  font: 600 max(17px, 1.6cqw)/1.2 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.explore svg { width: 1em; }
+.explore:hover { background: white; }
+.explore:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+
+@keyframes draw-wave {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 var(--rise, 10px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .introduction { --entrance: 2.1s; }
+  .wave path {
+    stroke-dasharray: 120;
+    animation: draw-wave var(--entrance) cubic-bezier(.32, 0, .4, 1) backwards;
+  }
+
+  .group-name, .eyebrow, h1, .description, .explore {
+    animation: reveal calc(var(--entrance) * .62) cubic-bezier(.25, .48, .26, 1) backwards;
+  }
+  .eyebrow { --rise: 5px; animation-delay: calc(var(--entrance) * .048); }
+  h1 { animation-delay: calc(var(--entrance) * .152); }
+  .description { animation-delay: calc(var(--entrance) * .272); }
+
+  .explore {
+    /* Keep the click target still throughout the entrance. */
+    --rise: 0px;
+    animation-delay: calc(var(--entrance) * .38);
+    transition: background-color .2s, transform .18s;
+  }
+  .explore:focus-visible { opacity: 1 !important; }
+  .explore:active { transform: scale(.98); }
+  .explore svg { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+  .explore:is(:hover, :focus-visible) svg { transform: translateX(.22em); }
+}
+
+@container (min-width: 1104px) {
+  .description span { display: block; }
+}
+
+/* On compact screens, put the photograph above the live content. */
+@media (orientation: portrait) {
+  .cover {
+    grid-template-rows: auto auto;
+    align-content: center;
+    padding-bottom: 4svh;
+  }
+  .laboratory {
+    --photo-height: min(43svh, 100vw);
+    position: relative;
+    width: 100%;
+    height: var(--photo-height);
+    top: auto;
+    transform: none;
+    background-size: auto 100%;
+    /* The coil is 0.52 image heights to the right of the artwork's center. */
+    background-position: calc(50% - .52 * var(--photo-height)) center;
+    mask-image: radial-gradient(ellipse calc(.27 * var(--photo-height)) 82%,
+                               black 66%, transparent 95%);
+  }
+  .introduction { width: min(92%, 650px); margin: auto; padding: 12px 0 16px; }
+  .wave { margin-bottom: 14px; }
+  .eyebrow { font-size: clamp(11px, 2vw, 14px); letter-spacing: .3em; }
+  h1 { font-size: min(11.6vw, 78px); margin: 19px 0 14px; }
+  .description { max-width: 34em; font-size: clamp(15px, 2.25vw, 18px); }
+  .explore { margin-top: clamp(22px, 4vh, 36px); }
+}
+@media (orientation: portrait) and (max-height: 720px) {
+  .laboratory { --photo-height: clamp(160px, 100svh - 402px, 40svh); }
+  .cover { padding-bottom: 0; }
+  .introduction { padding-top: 6px; }
+  .wave { margin-bottom: 10px; }
+  h1 { margin-block: 12px; }
+  .explore { margin-top: 18px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .introduction { width: 62%; margin-left: 5.8%; padding: 16px 0; }
+  .wave { width: 36px; margin-bottom: 10px; }
+  .eyebrow { font-size: 10px; }
+  h1 { font-size: 7cqw; margin: 12px 0 8px; }
+  .description { font-size: 14px; line-height: 1.4; }
+  .explore { margin-top: 16px; min-height: 42px; font-size: 16px; }
+}

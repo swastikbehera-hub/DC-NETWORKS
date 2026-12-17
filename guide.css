@@ -1,0 +1,212 @@
+* { box-sizing: border-box; }
+body, h1, p, ol, figure { margin: 0; }
+body {
+
+  color: #faf4e9;
+  font: 16px/1.5 "Century Gothic", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --serif: "Baskerville Old Face", Baskerville, "Times New Roman", serif;
+  --paper: #f7f0e3;
+}
+main {
+  position: relative;
+  width: min(89%, 1310px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(18px, 2.65vh, 76px) 0;
+  margin: auto;
+  display: grid;
+  align-content: center;
+  row-gap: clamp(18px, 2.4vh, 60px);
+}
+a { display: inline-flex; align-items: center; gap: .7em; color: inherit; text-decoration: none; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+a svg { width: 1.15em; }
+.back {
+  position: absolute;
+  top: clamp(18px, 4.5vh, 64px);
+  left: 0;
+  padding: 9px 0;
+  color: #d1ccc4;
+  font-size: .96rem;
+}
+.back:hover { color: white; }
+header { text-align: center; }
+.wave { width: clamp(44px, 4vw, 70px); margin: 0 auto 16px; stroke-width: 3.6; }
+h1 { font: 400 clamp(48px, 5.15vw, 86px)/1.07 var(--serif); letter-spacing: -.02em; }
+header p { margin-top: 10px; color: #bab6ae; font-size: clamp(.95rem, 1.18vw, 1.2rem); }
+.guide { display: grid; grid-template-columns: 1fr 43%; gap: 5%; align-items: center; }
+ol { padding: 0; list-style: none; }
+li + li { border-top: 1px solid #ffffff20; }
+button {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: clamp(13px, 1.6vh, 30px) 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(14px, 1.5vw, 26px);
+  cursor: pointer;
+  color: #c9c5be;
+  font: 400 clamp(15px, min(1.14vw, 1.88vh), 18px)/1.54 "Segoe UI", Arial, sans-serif;
+  text-align: left;
+  text-wrap: pretty;
+}
+.number {
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 3.2vw, 52px);
+  aspect-ratio: 1;
+  color: var(--paper);
+  border: 1px solid #716f6a;
+  border-radius: 50%;
+  font: 400 1em/1 "Century Gothic", Arial, sans-serif;
+}
+strong { display: block; font: 400 clamp(24px, 2.1vw, 34px)/1.12 var(--serif); margin-bottom: 5px; color: var(--paper); }
+.note {
+  display: grid;
+  gap: .35em;
+  margin-top: .55em;
+  padding-left: 1em;
+  border-left: 1px solid #69645c;
+  color: #b7b3ac;
+  font-size: max(14px, .92em);
+  line-height: 1.42;
+}
+.note b { color: var(--paper); font-weight: 600; }
+button[aria-pressed="true"] .note { border-color: var(--paper); }
+button:hover .number { border-color: var(--paper); }
+button[aria-pressed="true"] .number { background: var(--paper); border-color: var(--paper); color: #111; }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; }
+figure { position: relative; margin: 0; }
+.drawing { position: relative; padding: 6% 2% 3%; }
+.drawing::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background: radial-gradient(circle, #fff7e945 1px, transparent 1.1px) center / 19px 19px;
+  mask-image: radial-gradient(ellipse, black 5%, transparent 72%);
+  z-index: -1;
+}
+.circuit { width: 100%; stroke-width: 2.4; }
+.circuit text { fill: currentColor; stroke: none; font: 22px "Segoe UI", Arial, sans-serif; text-anchor: middle; }
+.values, .references { color: #ded7ca; }
+.node-labels circle, .component-labels rect { fill: var(--paper); stroke: #0c0c0c; stroke-width: 2; }
+.node-labels text, .component-labels text { font-weight: 600; font-size: 21px; fill: #13110e; dominant-baseline: central; }
+.component-labels, .directions { opacity: 0; }
+[data-step="parts"] .node-labels, [data-step="current"] .node-labels,
+[data-step="controls"] .first, [data-step="controls"] .other { opacity: 0; }
+[data-step="parts"] .component-labels, [data-step="controls"] .component-labels,
+[data-step="current"] .directions { opacity: 1; }
+[data-step="controls"] .references, [data-step="current"] .references { color: #fff; stroke-width: 3.5; }
+figcaption {
+  max-width: 29em;
+  min-height: 5.8em;
+  margin: 0 auto;
+  text-align: center;
+  color: #c9c5be;
+  text-wrap: balance;
+  font: 400 clamp(15px, 1.1vw, 18px)/1.5 "Segoe UI", Arial, sans-serif;
+}
+figcaption::before {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 1px;
+  margin: 0 auto 1.1em;
+  background: #8f897f;
+}
+.proceed {
+  justify-self: center;
+  border-radius: 99em;
+  background: var(--paper);
+  color: #10100f;
+  padding: .75em 2.2em;
+  font: 600 clamp(18px, 1.37vw, 23px)/1.2 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.proceed svg { stroke-width: 2.6; }
+.proceed:hover { background: white; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appear { from { opacity: 0; translate: 0 6px; } }
+  @keyframes trace { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+  .wave path { stroke-dasharray: 120; animation: trace 2.1s cubic-bezier(.32,0,.4,1); }
+  header, .guide, .proceed, figcaption p { animation: appear .65s ease-out backwards; }
+  .guide { animation-delay: .09s; }
+  .proceed { animation-delay: .18s; }
+  :focus-visible { opacity: 1 !important; }
+  .number { transition: color .22s, background-color .22s, border-color .22s; }
+  .circuit g { transition: opacity .22s, color .22s; }
+  a svg { transition: transform .22s; }
+  .proceed:is(:hover,:focus-visible) svg { transform: translateX(.22em); }
+  .back:is(:hover,:focus-visible) svg { transform: translateX(-.22em); }
+}
+@media (min-width: 901px) and (max-height: 880px) {
+  main { row-gap: 1.8vh; padding-block: 2.25vh; }
+  .wave { width: 43px; margin-bottom: 9px; }
+  h1 { font-size: clamp(46px, 7.6vh, 63px); }
+  button { padding-block: 1.5vh; font-size: 15px; }
+  strong { font-size: 25px; }
+  .back { top: 2.5vh; }
+}
+@media (min-width: 901px) and (max-height: 740px),
+       (min-width: 901px) and (max-width: 1150px) and (max-height: 800px) {
+  button { padding-block: 8px; line-height: 1.4; }
+  header p { margin-top: 6px; }
+  .note { margin-top: 6px; }
+}
+@media (max-width: 900px) {
+  main { width: min(89%, 645px); }
+  .guide { display: block; }
+  figure { width: min(100%, 520px); margin: 0 auto 22px; }
+  li { scroll-margin-top: 10px; }
+  header p { text-wrap: balance; }
+  .back { top: 18px; font-size: 14px; }
+  .drawing { padding: 4% 0; }
+  figcaption { min-height: 0; }
+}
+@media (max-width: 560px) {
+  main { padding: 27px 0 38px; row-gap: 20px; }
+  .wave { width: 36px; margin-bottom: 28px; }
+  h1 { font-size: 10vw; }
+  button { grid-template-columns: 32px 1fr; gap: 13px; }
+  .number { width: 32px; font-size: 13px; }
+  strong { font-size: 22px; }
+  .back { top: 16px; }
+  .circuit text { font-weight: 500; }
+}
+/* The guide and circuit pages share the notebook. The welcome page owns its artwork. */
+body {
+  --paper-shade: linear-gradient(#06060633, #06060633);
+  --notebook: url("assets/engineering-notebook.png");
+  background: #1b1b1b;
+}
+body:has(.guide), body:has(#results:not([hidden])), body:has(#solutions:not([hidden])), body:has(#schematic:not([hidden])) {
+  --paper-shade: linear-gradient(90deg, #09090935, #09090991 15%, #09090970 35% 65%, #09090991 85%, #09090935);
+  background: #151515;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--paper-shade), var(--notebook) center / cover no-repeat;
+}
+/* Anchor the two halves separately on tall screens so the corner sketches stay visible. */
+@media (max-aspect-ratio: 3/2) {
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 34vw;
+    z-index: -2;
+    pointer-events: none;
+    background: var(--paper-shade), var(--notebook) center top / 100% auto no-repeat;
+    mask-image: linear-gradient(black 48%, transparent 94%);
+  }
+  body::after {
+    inset: auto 0 0;
+    background-position: center bottom;
+    mask-image: linear-gradient(to top, black 48%, transparent 94%);
+  }
+}
